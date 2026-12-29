@@ -29,7 +29,7 @@ function products(list=sorted()){
 function diffHtml(now,old){
   if(old==null)return '<span class="mute">جديد</span>';
   const d=r2(now-old);if(Math.abs(d)<0.005)return "بدون تغيير";
-  return `<span class="${d>0?"up":"down"}">${d>0?"▲ غلي":"▼ رخص"} ${money(Math.abs(d))} (${old?Math.abs(d/old*100).toFixed(1):"0"}%)</span>`;
+  return `<span class="${d>0?"up":"down"}">${d>0?"▲ ارتفع":"▼ رخص"} ${money(Math.abs(d))} (${old?Math.abs(d/old*100).toFixed(1):"0"}%)</span>`;
 }
 const say=(msg)=>{$("status").innerHTML=msg?`<div class="note">${esc(msg)}</div>`:""};
 
