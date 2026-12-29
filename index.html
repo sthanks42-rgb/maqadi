@@ -7,7 +7,7 @@
 <meta name="description" content="صوّر فاتورة المقاضي واحفظها، واعرف وين ارتفع السعر ووين أرخص. تطوير سلطان المطيري.">
 <meta name="author" content="سلطان المطيري">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link href="style.css" rel="stylesheet">
+<link href="style.css?v=2" rel="stylesheet">
 </head>
 <body>
 <header><div class="bar-top">
@@ -27,6 +27,16 @@
       <li><b>حسابك خاص</b><span class="mute">فواتيرك ما يشوفها مستخدم ثاني.</span></li>
     </ul>
   </div>
+<div class="side">
+  <div class="scene" role="img" aria-label="مثال توضيحي لفاتورة ومقارنة أسعارها"><div class="slip">
+    <h3>فاتورة (مثال)</h3>
+    <p><span>حليب 2 لتر</span><span>11.50</span></p>
+    <p><span>أرز 5 كجم</span><span>42.00</span></p>
+    <p><span>بيض 30 حبة</span><span>19.95</span></p>
+    <p><span>زيت 1.5 لتر</span><span>16.75</span></p>
+    <p class="total"><span>الإجمالي</span><span>90.20</span></p>
+    <span class="tag a">▼ رخص 2.50</span><span class="tag b">▲ غلي 1.25</span>
+  </div></div>
   <div class="card">
     <h2 id="authTitle">تسجيل الدخول</h2>
     <form id="authForm">
@@ -37,6 +47,7 @@
     </form>
     <p class="row" style="margin-top:12px"><button class="link" data-mode="signup">حساب جديد</button><button class="link" data-mode="login">عندي حساب</button><button class="link" data-mode="forgot">نسيت كلمة المرور</button></p>
   </div>
+  </div>
 </section>
 
 <section id="app" hidden><nav id="nav"></nav><div id="view"></div></section>
@@ -45,5 +56,6 @@
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="bg.js"></script>
 </body>
 </html>
