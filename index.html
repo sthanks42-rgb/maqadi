@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفتر المقاضي</title>
+<meta name="description" content="صوّر فاتورة المقاضي واحفظها، واعرف وين ارتفع السعر ووين أرخص. تطوير سلطان المطيري.">
+<meta name="author" content="سلطان المطيري">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header><div class="bar-top">
+  <a class="brand" href="./">دفتر المقاضي</a>
+  <div class="row" id="userbar" hidden><span id="who"></span><a class="btn" id="adminLink" href="admin.html" hidden>لوحة المدير</a><button id="logout">خروج</button></div>
+</div></header>
+<main>
+<div id="status"></div>
+
+<section class="landing" id="landing" hidden>
+  <div>
+    <h1>صوّر فاتورتك، واعرف وين تروح فلوسك</h1>
+    <p class="mute">دفتر يحفظ كل منتج وسعره، ويقارنه بمشترياتك السابقة.</p>
+    <ul>
+      <li><b>قراءة من الصورة</b><span class="mute">تراجع الأرقام قبل الحفظ.</span></li>
+      <li><b>مقارنة الأسعار</b><span class="mute">وش غلي ووش رخص، وأي متجر أرخص.</span></li>
+      <li><b>حسابك خاص</b><span class="mute">فواتيرك ما يشوفها مستخدم ثاني.</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2 id="authTitle">تسجيل الدخول</h2>
+    <form id="authForm">
+      <label class="f" id="nameRow">الاسم<input id="name" autocomplete="name" maxlength="80"></label>
+      <label class="f" id="emailRow">الإيميل<input id="email" type="email" autocomplete="email" dir="ltr"></label>
+      <label class="f" id="passRow"><span id="passLabel">كلمة المرور</span><input id="pass" type="password" minlength="8" dir="ltr"></label>
+      <button class="pri" id="authBtn">دخول</button>
+    </form>
+    <p class="row" style="margin-top:12px"><button class="link" data-mode="signup">حساب جديد</button><button class="link" data-mode="login">عندي حساب</button><button class="link" data-mode="forgot">نسيت كلمة المرور</button></p>
+  </div>
+</section>
+
+<section id="app" hidden><nav id="nav"></nav><div id="view"></div></section>
+</main>
+<footer>تطوير <b>سلطان المطيري</b><br>صور الفواتير تُرسل إلى خدمة Google Gemini لقراءتها، وقد تستخدمها قوقل لتحسين خدماتها. مدير الموقع يشوف اسمك وإيميلك وعدد فواتيرك ورسائل الدعم.</footer>
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
