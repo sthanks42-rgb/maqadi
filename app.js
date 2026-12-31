@@ -112,7 +112,7 @@ const toB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.
 async function readImages(prompt,images,signal){
   const {data,error}=await sb.functions.invoke("read-invoice",{body:{prompt,images},signal});
   if(signal.aborted)throw {code:"cancelled"};
-  if(error){const j=await error.context?.json?.().catch(()=>null);throw {code:j?.error}}
+  if(error){const j=await error.context?.json?.().catch(()=>null);throw {code:error.name==="FunctionsFetchError"||error.context?.status===404?"not_setup":j?.error}}
   return data;
 }
 async function readInvoice(){
@@ -132,7 +132,7 @@ async function readInvoice(){
     }
     d.files=files;d.urls=files.map(f=>URL.createObjectURL(f));draft=d;lastSaved=null;picked=[];
   }catch(e){
-    const m={cancelled:"تم الإيقاف.",rate_limited:"وصلت حد القراءة، جرب بعدين أو استخدم الإدخال اليدوي.",login:"انتهت الجلسة، سجل دخول من جديد.",invalid_json:"ما طلعت القراءة كاملة. جرب تقسم الفاتورة على صور."};
+    const m={cancelled:"تم الإيقاف.",not_setup:"ما قدرنا نوصل لخدمة قراءة الصور. تأكد من اتصالك، أو استخدم «إدخال يدوي».",reader_failed:"خدمة القراءة رفضت الطلب. يحتاج مدير الموقع يتأكد من مفتاح Gemini.",rate_limited:"وصلت حد القراءة، جرب بعدين أو استخدم الإدخال اليدوي.",login:"انتهت الجلسة، سجل دخول من جديد.",invalid_json:"ما طلعت القراءة كاملة. جرب تقسم الفاتورة على صور."};
     say(m[e&&e.code]||"تعذرت القراءة. تأكد من الصورة وحاول مرة ثانية.");
   }finally{busy=false;render()}
 }
